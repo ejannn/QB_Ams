@@ -17,6 +17,7 @@ const auditLogsRoutes = require('./routes/auditLogs');
 const dashboardRoutes = require('./routes/dashboard');
 const custodyRoutes = require('./routes/custody');
 const photoRoutes = require('./routes/photos');
+const assetFinancialsRoutes = require('./routes/assetFinancials');
 const { reconcilePendingDeletions } = require('./services/localPhotoStorage');
 
 if (!process.env.JWT_SECRET) {
@@ -53,6 +54,7 @@ app.use('/api/rbac', rbacRoutes);
 app.use('/api/assets', assetsRoutes);
 app.use('/api/assets',custodyRoutes);
 app.use('/api/assets',photoRoutes);
+app.use('/api/assets', assetFinancialsRoutes);
 app.use('/api/categories', categoriesRoutes);
 app.use('/api/locations', locationsRoutes);
 app.use('/api/rooms', locationsRoutes); 
