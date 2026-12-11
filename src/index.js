@@ -86,7 +86,8 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = Number(process.env.PORT) || 3000;
-app.listen(PORT, () => {
+const HOST = process.env.HOST || '127.0.0.1';
+app.listen(PORT, HOST, () => {
   console.log(`AMS backend running on http://localhost:${PORT}`);
   reconcilePendingDeletions(pool).catch(err => console.error('Photo storage reconciliation failed:', err));
   reconcilePendingReceiptDeletions(pool).catch(err => console.error('Receipt storage reconciliation failed:', err));
